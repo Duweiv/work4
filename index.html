@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>四序茶咖｜个性化线上商城</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="page">
+
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="brand">四序茶咖<small>TEA &amp; COFFEE · NO.4</small></div>
+    <p class="top-note">主题商城 · 学号末位 4 · 茶饮咖啡</p>
+    <a class="cart-link" href="#cartArea">🛒 购物车 <b id="cartCount">0</b></a>
+  </header>
+
+  <!-- 主视觉 -->
+  <section class="hero">
+    <div>
+      <p class="eyebrow">ONLINE SHOPPING</p>
+      <h1>欢迎来到四序茶咖</h1>
+      <p class="hero-text">一杯好茶，一份现磨咖啡。<br />早间与午后两档时段优惠，结算时自动抵扣。</p>
+      <a class="hero-link" href="#goodsArea">开始选购</a>
+    </div>
+    <div class="hero-icon">🧋</div>
+  </section>
+
+  <!-- 时钟 + 购物车 -->
+  <div class="clock-order-grid">
+
+    <!-- 模拟时钟 -->
+    <section class="panel">
+      <p class="eyebrow">CURRENT TIME</p>
+      <h2>现在几点？</h2>
+      <div class="clock">
+        <i class="num n12">12</i><i class="num n1">1</i><i class="num n2">2</i><i class="num n3">3</i>
+        <i class="num n4">4</i><i class="num n5">5</i><i class="num n6">6</i><i class="num n7">7</i>
+        <i class="num n8">8</i><i class="num n9">9</i><i class="num n10">10</i><i class="num n11">11</i>
+        <div class="hand hour" id="hourHand"></div>
+        <div class="hand minute" id="minuteHand"></div>
+        <div class="hand second" id="secondHand"></div>
+        <div class="pin"></div>
+      </div>
+      <p class="digital" id="digital">00:00:00</p>
+      <p class="date" id="today">正在获取日期</p>
+      <p class="time-rule" id="timeRule">正在判断优惠时段…</p>
+    </section>
+
+    <!-- 购物车结算 -->
+    <section class="panel" id="cartArea">
+      <p class="eyebrow">ORDER SUMMARY</p>
+      <h2>我的购物车</h2>
+      <div class="cart-items" id="cartItems">请先选择商品。</div>
+
+      <div class="summary">
+        <div><p>商品总额</p><b id="sumTotal">¥0.00</b></div>
+        <div><p>配送费用</p><b id="sumShip">¥0.00</b></div>
+        <div><p>金额优惠</p><b id="sumFull">-¥0.00</b></div>
+        <div><p>时间优惠</p><b id="sumTime">-¥0.00</b></div>
+        <div class="pay-total"><p>最终应付</p><b id="sumPay">¥0.00</b></div>
+      </div>
+
+      <button class="checkout-btn" id="checkoutBtn">提交订单</button>
+      <p class="message" id="message">选择商品后即可结算。</p>
+    </section>
+  </div>
+
+  <!-- 商品列表 -->
+  <div class="goods-heading" id="goodsArea">
+    <div>
+      <p class="eyebrow">OUR SELECTION</p>
+      <h2>本店精选商品</h2>
+    </div>
+    <p>共 3 种商品，全部使用 Emoji 图标。</p>
+  </div>
+  <div class="goods-grid" id="goodsGrid"></div>
+
+  <!-- 优惠规则 -->
+  <section class="panel rules">
+    <h2>本店优惠规则</h2>
+    <div class="rules-grid">
+      <div>
+        <b>金额优惠</b>
+        <p>不足 ¥59 按原价结算；¥59–99 加收 ¥6 配送费；满 ¥99 立减 ¥10 并免配送费。</p>
+      </div>
+      <div>
+        <b>时间优惠（学号末位 4）</b>
+        <p>09:00–11:00 减 ¥3；14:00–17:00 减 ¥5。两档时段之外不享受时间优惠。</p>
+      </div>
+      <div>
+        <b>结算说明</b>
+        <p>最终应付 = 商品总额 + 配送费 − 金额优惠 − 时间优惠，两类优惠可叠加。</p>
+      </div>
+    </div>
+    <p class="note">本页面仅为课堂模拟，不涉及真实交易或支付。时间优惠依据电脑本地时间实时判断。</p>
+  </section>
+
+  <footer class="footer">四序茶咖 · 个性化线上商城 · JavaScript 基础语法教学示例</footer>
+</div>
+
+<script>
+/* ============ 1. 商品数据（数组 + 对象 + Emoji） ============ */
+var goodsList = [
+  { id: 1, emoji: "☕", name: "手冲瑰夏咖啡", desc: "花香明亮 · 现磨手冲", price: 32.00, tag: "精选商品 01" },
+  { id: 2, emoji: "🍵", name: "桂花乌龙冷泡茶", desc: "清甜回甘 · 冷萃八小时", price: 26.00, tag: "精选商品 02" },
+  { id: 3, emoji: "🧋", name: "黑糖珍珠鲜奶茶", desc: "手炒黑糖 · 醇厚奶香", price: 24.00, tag: "精选商品 03" }
+];
+
+/* ============ 2. 学号末位 4 的专属优惠配置 ============ */
+var THEME = "茶饮咖啡";
+var STORE = "四序茶咖";
+var ID_LAST = 4;
+
+/* 两个时间优惠时段，用“距 0 点的分钟数”比较，跨时段判断更可靠 */
+var TIME_RULES = [
+  { name: "早间时段", start: "09:00", end: "11:00", discount: 3 },
+  { name: "午后时段", start: "14:00", end: "17:00", discount: 5 }
+];
+
+/* 统一金额优惠规则 */
+var FREE_LINE = 59;    // 满 59 元起收配送费
+var BIG_LINE = 99;     // 满 99 元立减并免配送费
+var SHIP_FEE = 6;
+var BIG_CUT = 10;
+
+/* ============ 3. 购物车数据 ============ */
+var cart = {};          // { 商品id: 数量 }
+
+/* ============ 4. 渲染商品卡片 ============ */
+function renderGoods() {
+  var html = "";
+  for (var i = 0; i < goodsList.length; i++) {
+    var g = goodsList[i];
+    html += '<div class="goods-card">' +
+              '<div class="goods-picture">' + g.emoji + '<i>' + g.tag + '</i></div>' +
+              '<h3>' + g.name + '</h3>' +
+              '<p class="goods-desc">' + g.desc + '</p>' +
+              '<p class="goods-price">¥' + g.price.toFixed(2) + '</p>' +
+              '<input type="button" value="加入购物车" onclick="addToCart(' + g.id + ')" />' +
+            '</div>';
+  }
+  document.getElementById("goodsGrid").innerHTML = html;
+}
+
+/* ============ 5. 加入 / 移除商品 ============ */
+function addToCart(id) {
+  if (cart[id]) {
+    cart[id] = cart[id] + 1;
+  } else {
+    cart[id] = 1;
+  }
+  renderCart();
+  showMessage("已加入购物车。");
+}
+
+function removeFromCart(id) {
+  if (!cart[id]) return;
+  cart[id] = cart[id] - 1;
+  if (cart[id] <= 0) {
+    delete cart[id];
+  }
+  renderCart();
+  showMessage("已移除一件商品。");
+}
+
+/* ============ 6. 渲染购物车列表 ============ */
+function renderCart() {
+  var box = document.getElementById("cartItems");
+  var rows = "";
+  var count = 0;
+  var total = 0;
+
+  for (var i = 0; i < goodsList.length; i++) {
+    var g = goodsList[i];
+    var qty = cart[g.id] || 0;
+    if (qty > 0) {
+      var sub = qty * g.price;
+      count = count + qty;
+      total = total + sub;
+      rows += '<div class="cart-row">' +
+                '<p>' + g.emoji + " " + g.name + " × " + qty + '</p>' +
+                '<b>¥' + sub.toFixed(2) + '</b>' +
+                '<input type="button" value="移除" onclick="removeFromCart(' + g.id + ')" />' +
+              '</div>';
+    }
+  }
+
+  box.innerHTML = rows === "" ? "请先选择商品。" : rows;
+  document.getElementById("cartCount").innerHTML = count;
+
+  updateSummary(total);
+}
+
+/* ============ 7. 时间优惠判断（依据本地时间） ============ */
+function toMinutes(str) {
+  var arr = str.split(":");
+  return parseInt(arr[0], 10) * 60 + parseInt(arr[1], 10);
+}
+
+/* 返回 { discount, name } */
+function getTimeDiscount(date) {
+  var nowMinutes = date.getHours() * 60 + date.getMinutes();
+  for (var i = 0; i < TIME_RULES.length; i++) {
+    var r = TIME_RULES[i];
+    if (nowMinutes >= toMinutes(r.start) && nowMinutes < toMinutes(r.end)) {
+      return { discount: r.discount, name: r.name };
+    }
+  }
+  return { discount: 0, name: "" };
+}
+
+/* ============ 8. 金额结算（金额优惠 + 配送费 + 时间优惠） ============ */
+function calcBill(total, date) {
+  var shipFee = 0;      // 配送费
+  var fullCut = 0;      // 金额优惠
+
+  if (total <= 0) {
+    shipFee = 0;
+    fullCut = 0;
+  } else if (total < FREE_LINE) {
+    // 不足 59 元：原价结算，不收配送费
+    shipFee = 0;
+    fullCut = 0;
+  } else if (total < BIG_LINE) {
+    // 59 元至不足 99 元：加收 6 元配送费
+    shipFee = SHIP_FEE;
+    fullCut = 0;
+  } else {
+    // 99 元及以上：立减 10 元，不收配送费
+    shipFee = 0;
+    fullCut = BIG_CUT;
+  }
+
+  var timeInfo = getTimeDiscount(date);
+  var timeCut = 0;
+  if (total > 0) {
+    timeCut = timeInfo.discount;
+  }
+
+  var pay = total + shipFee - fullCut - timeCut;
+  if (pay < 0) pay = 0;
+
+  return {
+    total: total,
+    shipFee: shipFee,
+    fullCut: fullCut,
+    timeCut: timeCut,
+    timeName: timeInfo.name,
+    pay: pay
+  };
+}
+
+/* ============ 9. 更新结算面板 ============ */
+function updateSummary(total) {
+  var bill = calcBill(total, new Date());
+
+  document.getElementById("sumTotal").innerHTML = "¥" + bill.total.toFixed(2);
+  document.getElementById("sumShip").innerHTML = "¥" + bill.shipFee.toFixed(2);
+  document.getElementById("sumFull").innerHTML = "-¥" + bill.fullCut.toFixed(2);
+  document.getElementById("sumTime").innerHTML = "-¥" + bill.timeCut.toFixed(2);
+  document.getElementById("sumPay").innerHTML = "¥" + bill.pay.toFixed(2);
+
+  if (bill.timeCut > 0) {
+    document.getElementById("timeRule").innerHTML =
+      "当前处于" + bill.timeName + "，时间优惠减 ¥" + bill.timeCut + "（学号末位 4 专属）";
+  } else {
+    document.getElementById("timeRule").innerHTML =
+      "当前不在优惠时段：09:00–11:00 减 ¥3　14:00–17:00 减 ¥5";
+  }
+}
+
+function showMessage(text) {
+  document.getElementById("message").innerHTML = text;
+}
+
+/* ============ 10. 模拟时钟：数字时间 + 每秒转动的指针 ============ */
+function pad(n) {
+  return n < 10 ? "0" + n : "" + n;
+}
+
+function updateClock() {
+  var now = new Date();
+
+  var h = now.getHours();
+  var m = now.getMinutes();
+  var s = now.getSeconds();
+
+  // 数字时间
+  document.getElementById("digital").innerHTML = pad(h) + ":" + pad(m) + ":" + pad(s);
+
+  // 日期
+  var week = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+  document.getElementById("today").innerHTML =
+    now.getFullYear() + " 年 " + (now.getMonth() + 1) + " 月 " + now.getDate() + " 日 · " +
+    week[now.getDay()];
+
+  // 指针角度：秒 6°/秒，分 6°/分，时 30°/时
+  var secondDeg = s * 6;
+  var minuteDeg = m * 6 + s * 0.1;
+  var hourDeg = (h % 12) * 30 + m * 0.5;
+
+  document.getElementById("secondHand").style.transform = "translateX(-50%) rotate(" + secondDeg + "deg)";
+  document.getElementById("minuteHand").style.transform = "translateX(-50%) rotate(" + minuteDeg + "deg)";
+  document.getElementById("hourHand").style.transform = "translateX(-50%) rotate(" + hourDeg + "deg)";
+
+  // 时间优惠状态每秒刷新一次，跨过时段边界时自动更新
+  updateSummary(getCartTotal());
+}
+
+function getCartTotal() {
+  var total = 0;
+  for (var i = 0; i < goodsList.length; i++) {
+    var qty = cart[goodsList[i].id] || 0;
+    if (qty > 0) total = total + qty * goodsList[i].price;
+  }
+  return total;
+}
+
+/* ============ 11. 提交订单（模拟） ============ */
+document.getElementById("checkoutBtn").onclick = function () {
+  var bill = calcBill(getCartTotal(), new Date());
+  if (bill.total <= 0) {
+    showMessage("购物车是空的，请先选择商品。");
+    return;
+  }
+  showMessage("下单成功（模拟）：应付 ¥" + bill.pay.toFixed(2) + "，共 " +
+    (function () {
+      var c = 0;
+      for (var k in cart) c = c + cart[k];
+      return c;
+    })() + " 件商品。");
+};
+
+/* ============ 12. 页面初始化 ============ */
+renderGoods();
+renderCart();
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
